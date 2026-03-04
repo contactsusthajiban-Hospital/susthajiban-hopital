@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>Sustha Jiban Medical Centre | সুস্থ জীবন মেডিকেল সেন্টার</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #667eea;
+  --primary-dark: #5a67d8;
+  --secondary: #764ba2;
+  --accent: #f093fb;
+  --accent-2: #f5576c;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --dark: #1e1b4b;
+  --light: #f3f4f6;
+  --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-3: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+  --shadow: 0 10px 40px rgba(102,126,234,0.2);
+  --shadow-hover: 0 20px 60px rgba(102,126,234,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;font-size:16px}
+@media(max-width:768px){html{font-size:14px}}
+body{font-family:'Poppins','Noto Sans Bengali',sans-serif;line-height:1.6;color:#333;overflow-x:hidden;background:var(--light)}
+img{max-width:100%;height:auto;display:block}
+button,input,select,textarea{font-family:inherit;-webkit-appearance:none;appearance:none;border:none;outline:none}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#f1f1f1}
+::-webkit-scrollbar-thumb{background:var(--gradient-1);border-radius:4px}
+.lang-float{position:fixed;top:80px;right:10px;z-index:9999;background:white;border-radius:50px;box-shadow:var(--shadow);overflow:hidden;display:flex;border:2px solid var(--primary)}
+@media(min-width:768px){.lang-float{top:100px;right:20px}}
+.lang-btn{padding:10px 16px;border:none;background:transparent;cursor:pointer;font-weight:600;font-size:13px;transition:all 0.3s;color:var(--dark)}
+.lang-btn.active{background:var(--gradient-1);color:white}
+.navbar{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);box-shadow:0 2px 20px rgba(0,0,0,0.1)}
+.nav-container{max-width:1400px;margin:0 auto;padding:0.75rem 1rem;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:45px;height:45px;background:var(--gradient-1);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:22px;box-shadow:0 8px 20px rgba(102,126,234,0.4)}
+@media(min-width:768px){.logo-icon{width:55px;height:55px;font-size:28px;border-radius:16px}}
+.logo-text h1{font-size:clamp(16px,5vw,24px);font-weight:800;background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2}
+.logo-text span{font-size:10px;color:var(--secondary);font-weight:600;letter-spacing:1px;display:block}
+@media(min-width:768px){.logo-text span{font-size:12px}}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:white;flex-direction:column;padding:1rem;box-shadow:0 10px 30px rgba(0,0,0,0.1);list-style:none}
+.nav-links.active{display:flex}
+.nav-links a{text-decoration:none;color:var(--dark);font-weight:600;font-size:15px;padding:12px 16px;display:block;border-bottom:1px solid #f0f0f0}
+@media(min-width:1024px){
+  .nav-links{display:flex!important;position:static;flex-direction:row;gap:2rem;padding:0;box-shadow:none;background:transparent}
+  .nav-links a{padding:8px 0;border-bottom:none;position:relative}
+  .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--gradient-1);border-radius:2px;transition:width 0.3s}
+  .nav-links a:hover::after{width:100%}
+}
+.nav-cta{display:none}
+@media(min-width:1024px){.nav-cta{display:flex;gap:12px}}
+.btn{padding:12px 24px;border-radius:50px;text-decoration:none;font-weight:600;transition:all 0.3s;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:none;font-size:14px;width:100%}
+@media(min-width:768px){.btn{width:auto;padding:12px 28px}}
+.btn-primary{background:var(--gradient-1);color:white;box-shadow:0 4px 15px rgba(102,126,234,0.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(102,126,234,0.5)}
+.btn-secondary{background:white;color:var(--primary);border:2px solid var(--primary)}
+.btn-secondary:hover{background:var(--gradient-1);color:white}
+.mobile-menu{display:flex;width:45px;height:45px;background:var(--gradient-1);color:white;border-radius:12px;align-items:center;justify-content:center;cursor:pointer;border:none;font-size:1.25rem}
+@media(min-width:1024px){.mobile-menu{display:none!important}}
+.hero{margin-top:70px;padding:2rem 0;display:flex;align-items:center;background:var(--gradient-1);position:relative;overflow:hidden;min-height:calc(100vh - 70px)}
+@media(min-width:768px){.hero{margin-top:80px;min-height:calc(100vh - 80px)}}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:rgba(255,255,255,0.05);border-radius:50%;pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:400px;height:400px;background:rgba(255,255,255,0.05);border-radius:50%;pointer-events:none}
+.hero-content{max-width:1400px;margin:0 auto;padding:2rem 1rem;display:grid;grid-template-columns:1fr;gap:2rem;align-items:center;position:relative;z-index:2;width:100%}
+@media(min-width:1024px){.hero-content{grid-template-columns:1fr 1fr;padding:4rem 2rem;gap:4rem}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.2);padding:8px 16px;border-radius:50px;color:white;font-size:12px;font-weight:600;margin-bottom:1.5rem;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(10px)}
+@media(min-width:768px){.hero-badge{padding:10px 24px;font-size:14px;margin-bottom:2rem}}
+.hero-text h1{font-size:clamp(2rem,8vw,4rem);color:white;line-height:1.1;margin-bottom:1rem;font-weight:800}
+@media(min-width:768px){.hero-text h1{margin-bottom:1.5rem}}
+.hero-text p{font-size:clamp(1rem,4vw,1.2rem);color:rgba(255,255,255,0.95);margin-bottom:2rem;line-height:1.7}
+.hero-buttons{display:flex;flex-direction:column;gap:1rem;width:100%}
+@media(min-width:768px){.hero-buttons{flex-direction:row;width:auto}}
+.hero-buttons .btn{padding:14px 28px;font-size:1rem}
+.btn-hero-secondary{background:rgba(255,255,255,0.15);color:white;border:2px solid rgba(255,255,255,0.6);backdrop-filter:blur(10px)}
+.btn-hero-secondary:hover{background:white;color:var(--primary)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-top:2rem}
+@media(min-width:768px){.hero-stats{gap:1.5rem;margin-top:3rem}}
+.stat-card-hero{background:rgba(255,255,255,0.15);padding:1rem;border-radius:16px;text-align:center;border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(10px)}
+@media(min-width:768px){.stat-card-hero{padding:1.5rem;border-radius:20px}}
+.stat-card-hero h3{font-size:1.75rem;color:#ffd700;margin-bottom:0.25rem;font-weight:800}
+@media(min-width:768px){.stat-card-hero h3{font-size:2.5rem;margin-bottom:0.5rem}}
+.stat-card-hero p{color:rgba(255,255,255,0.9);font-size:0.8rem;margin:0}
+.hero-image{display:none;position:relative}
+@media(min-width:1024px){.hero-image{display:block}}
+.hero-image img{width:100%;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,0.3);border:5px solid rgba(255,255,255,0.2)}
+.opening-badge{position:absolute;top:-20px;right:20px;background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border:2px solid rgba(255,255,255,0.3);box-shadow:0 20px 50px rgba(0,0,0,0.3);width:150px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.section-pad{padding:3rem 1rem}
+@media(min-width:768px){.section-pad{padding:6rem 2rem}}
+.bg-white{background:white}
+.bg-gray{background:linear-gradient(135deg,#f3f4f6 0%,#e5e7eb 100%)}
+.bg-light{background:#f3f4f6}
+.container{max-width:1400px;margin:0 auto;width:100%}
+.section-header{text-align:center;margin-bottom:2.5rem}
+@media(min-width:768px){.section-header{margin-bottom:4rem}}
+.section-tag{display:inline-flex;align-items:center;gap:8px;background:var(--gradient-1);color:white;padding:8px 16px;border-radius:50px;font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:1rem}
+@media(min-width:768px){.section-tag{padding:10px 24px;font-size:13px;margin-bottom:1.5rem}}
+.section-header h2{font-size:clamp(1.75rem,6vw,3rem);color:var(--dark);margin-bottom:0.75rem;font-weight:800}
+.section-header p{color:#666;font-size:clamp(1rem,3vw,1.2rem);max-width:600px;margin:0 auto;line-height:1.6}
+.features-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:640px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.features-grid{grid-template-columns:repeat(3,1fr);gap:2.5rem}}
+.feature-card{background:white;padding:1.5rem;border-radius:20px;box-shadow:var(--shadow);transition:all 0.4s;border:2px solid transparent}
+@media(min-width:768px){.feature-card{padding:2.5rem;border-radius:24px}}
+.feature-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-hover);border-color:var(--primary)}
+.feature-icon{width:70px;height:70px;background:var(--gradient-1);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;color:white;font-size:1.75rem}
+@media(min-width:768px){.feature-icon{width:80px;height:80px;border-radius:20px;font-size:2rem;margin-bottom:1.5rem}}
+.feature-card h3{font-size:1.1rem;margin-bottom:0.75rem;color:var(--dark)}
+@media(min-width:768px){.feature-card h3{font-size:1.4rem;margin-bottom:1rem}}
+.feature-card p{color:#666;line-height:1.7;font-size:0.9rem}
+.about-content{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
+@media(min-width:1024px){.about-content{grid-template-columns:1fr 1fr;gap:4rem}}
+.about-image{position:relative}
+.about-image img{width:100%;border-radius:24px;box-shadow:var(--shadow-hover)}
+@media(min-width:768px){.about-image img{border-radius:30px}}
+.happy-badge{position:absolute;bottom:30px;right:20px;background:linear-gradient(135deg,#7c3aed 0%,#a855f7 100%);padding:1.25rem;border-radius:16px;box-shadow:0 20px 50px rgba(124,58,237,0.4);text-align:center;min-width:130px}
+@media(min-width:768px){.happy-badge{right:30px;padding:1.5rem;min-width:140px}}
+.happy-badge .num{font-size:2.25rem;font-weight:800;color:#fff;line-height:1}
+.happy-badge .lbl{font-size:0.8rem;color:#e9d5ff;font-weight:600;margin-top:4px}
+.about-text h2{font-size:clamp(1.5rem,5vw,2.5rem);color:var(--dark);margin-bottom:1rem;font-weight:800}
+.about-text p{color:#666;line-height:1.8;margin-bottom:1rem;font-size:0.95rem}
+.about-features{display:grid;grid-template-columns:1fr;gap:0.75rem;margin-top:1.5rem}
+@media(min-width:640px){.about-features{grid-template-columns:1fr 1fr;gap:1rem}}
+.about-feature{display:flex;align-items:center;gap:10px;color:var(--dark);font-weight:600;font-size:0.9rem}
+.about-feature i{color:var(--success);font-size:1.1rem}
+.doctor-filters{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap;justify-content:center}
+.filter-chip{padding:8px 18px;border-radius:25px;border:2px solid #e5e7eb;background:white;cursor:pointer;transition:all 0.3s;font-weight:600;font-size:13px}
+.filter-chip:hover,.filter-chip.active{background:var(--gradient-1);color:white;border-color:var(--primary)}
+.doctors-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:640px){.doctors-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.doctors-grid{grid-template-columns:repeat(3,1fr);gap:2rem}}
+.doctor-card{background:white;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);transition:all 0.4s}
+.doctor-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-hover)}
+.doctor-header{height:160px;display:flex;align-items:center;justify-content:center;position:relative}
+@media(min-width:768px){.doctor-header{height:200px}}
+.doctor-avatar{width:100px;height:100px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;border:5px solid rgba(255,255,255,0.4);box-shadow:0 10px 30px rgba(0,0,0,0.15)}
+@media(min-width:768px){.doctor-avatar{width:120px;height:120px;font-size:3.5rem}}
+.doctor-body{padding:1.5rem}
+@media(min-width:768px){.doctor-body{padding:2rem}}
+.doctor-body h3{font-size:1.1rem;margin-bottom:0.5rem;color:var(--dark);font-weight:700}
+@media(min-width:768px){.doctor-body h3{font-size:1.25rem}}
+.doctor-qualification{display:inline-flex;align-items:center;gap:6px;background:var(--gradient-1);color:white;padding:5px 14px;border-radius:50px;font-size:0.78rem;font-weight:600;margin-bottom:0.875rem}
+.doctor-meta{display:flex;flex-direction:column;gap:7px;margin-bottom:1rem}
+.doctor-meta span{display:flex;align-items:flex-start;gap:10px;color:#555;font-size:0.88rem}
+.doctor-meta span i{margin-top:3px;flex-shrink:0}
+.doctor-timing{background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);padding:0.875rem 1.25rem;border-radius:14px;margin-bottom:1.25rem;border-left:4px solid var(--warning)}
+.doctor-timing strong{display:block;color:var(--dark);margin-bottom:4px;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px}
+.doctor-timing p{font-size:0.9rem;color:#92400e;font-weight:600;margin:0}
+.doctor-footer{display:flex;gap:10px}
+.doctor-footer .btn{flex:1;padding:10px;font-size:12px}
+@media(min-width:768px){.doctor-footer .btn{padding:12px;font-size:13px}}
+.days-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:700;background:#ede9fe;color:#7c3aed;margin-bottom:0.75rem}
+.appointment{background:var(--gradient-1);position:relative;padding:3rem 1rem}
+@media(min-width:768px){.appointment{padding:6rem 2rem}}
+.appointment-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:2rem;align-items:start;position:relative;z-index:1}
+@media(min-width:1024px){.appointment-container{grid-template-columns:1fr 1.2fr;gap:4rem}}
+.appointment-content h2{font-size:clamp(1.75rem,6vw,3rem);color:white;margin-bottom:1rem;font-weight:800}
+.appointment-content>p{color:rgba(255,255,255,0.95);font-size:clamp(1rem,3vw,1.15rem);margin-bottom:2rem;line-height:1.7}
+.contact-features{display:flex;flex-direction:column;gap:1rem}
+.contact-item{display:flex;align-items:center;gap:1rem;color:white;padding:1rem 1.25rem;background:rgba(255,255,255,0.12);border-radius:16px;border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(10px)}
+.contact-icon{width:50px;height:50px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:var(--primary);flex-shrink:0}
+.contact-item h4{font-size:0.9rem;margin-bottom:2px;font-weight:700}
+.contact-item p{font-size:0.85rem;opacity:0.9;margin:0}
+.appointment-form{background:white;padding:1.75rem;border-radius:24px;box-shadow:0 25px 50px rgba(0,0,0,0.2)}
+@media(min-width:768px){.appointment-form{padding:3rem;border-radius:30px}}
+.form-header{text-align:center;margin-bottom:1.5rem}
+.form-header h3{font-size:1.4rem;color:var(--dark);margin-bottom:0.5rem;font-weight:800}
+.form-header p{color:#666;font-size:0.9rem}
+.form-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:768px){.form-grid{grid-template-columns:1fr 1fr;gap:1.25rem}}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:0.78rem;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:0.5px}
+.form-group input,.form-group select,.form-group textarea{padding:0.875rem 1rem;border:2px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:inherit;transition:all 0.3s;width:100%;background:white;color:#333}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(102,126,234,0.1)}
+.btn-submit{width:100%;background:var(--gradient-1);color:white;padding:1rem;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:0.75rem;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.3s}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(102,126,234,0.4)}
+.gallery-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:480px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:768px){.gallery-grid{grid-template-columns:repeat(3,1fr);gap:1.5rem}}
+.gallery-item{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;height:220px;box-shadow:var(--shadow)}
+@media(min-width:768px){.gallery-item{border-radius:20px;height:280px}}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(102,126,234,0.9) 0%,rgba(118,75,162,0.9) 100%);opacity:0;transition:opacity 0.3s;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:1rem;text-align:center}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay i{font-size:2rem;margin-bottom:0.75rem}
+.gallery-overlay h4{font-size:1rem;font-weight:700}
+.testimonial-slider{max-width:800px;margin:0 auto}
+.testimonial-card{background:white;padding:2rem 1.5rem;border-radius:24px;box-shadow:var(--shadow);text-align:center;display:none}
+@media(min-width:768px){.testimonial-card{padding:3rem;border-radius:30px}}
+.testimonial-card.active{display:block;animation:fadeIn 0.5s}
+@keyframes fadeIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.quote-icon{width:65px;height:65px;background:var(--gradient-1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;margin:0 auto 1.5rem}
+@media(min-width:768px){.quote-icon{width:80px;height:80px;font-size:2rem}}
+.testimonial-text{font-size:1rem;color:#555;line-height:1.8;margin-bottom:1.5rem;font-style:italic}
+@media(min-width:768px){.testimonial-text{font-size:1.2rem;margin-bottom:2rem}}
+.testimonial-author{display:flex;align-items:center;justify-content:center;gap:1rem}
+.author-avatar{width:55px;height:55px;background:var(--gradient-1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.3rem}
+.author-info h4{color:var(--dark);margin-bottom:4px;font-size:1rem;font-weight:700}
+.stars{color:#fbbf24;font-size:0.9rem}
+.slider-dots{display:flex;justify-content:center;gap:10px;margin-top:2rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#ccc;cursor:pointer;transition:all 0.3s}
+.dot.active{background:var(--primary);width:28px;border-radius:6px}
+.stats-banner{background:var(--dark);padding:3rem 1rem}
+.stats-banner-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;max-width:1000px;margin:0 auto}
+@media(min-width:768px){.stats-banner-grid{grid-template-columns:repeat(4,1fr)}}
+.banner-stat{text-align:center;color:white}
+.banner-stat h3{font-size:2.5rem;font-weight:800;color:var(--primary);margin-bottom:0.5rem}
+.banner-stat p{color:#9ca3af;font-size:0.9rem}
+.services-detail{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:640px){.services-detail{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.services-detail{grid-template-columns:repeat(4,1fr);gap:2rem}}
+.service-item{background:white;padding:2rem;border-radius:20px;box-shadow:var(--shadow);text-align:center;transition:all 0.3s;position:relative;overflow:hidden}
+.service-item::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gradient-1)}
+.service-item:hover{transform:translateY(-8px);box-shadow:var(--shadow-hover)}
+.service-item i{font-size:2.5rem;margin-bottom:1rem;display:block}
+.service-item h4{font-size:1rem;color:var(--dark);font-weight:700;margin-bottom:0.5rem}
+.service-item p{font-size:0.85rem;color:#666;line-height:1.6}
+.footer{background:var(--dark);color:white;padding:3rem 1rem 1.5rem}
+@media(min-width:768px){.footer{padding:5rem 2rem 2rem}}
+.footer-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:2rem;margin-bottom:2rem}
+@media(min-width:640px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.footer-grid{grid-template-columns:2fr 1fr 1fr 1.5fr;gap:4rem;margin-bottom:4rem}}
+.footer-brand h3{font-size:1.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:12px;color:var(--primary)}
+@media(min-width:768px){.footer-brand h3{font-size:1.8rem;margin-bottom:1.5rem}}
+.footer-brand p{color:#9ca3af;line-height:1.8;margin-bottom:1.5rem;font-size:0.9rem}
+.social-links{display:flex;gap:0.75rem}
+.social-links a{width:42px;height:42px;background:rgba(255,255,255,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:1rem;transition:all 0.3s;text-decoration:none}
+.social-links a:hover{background:var(--primary);transform:translateY(-5px)}
+.footer-section h4{font-size:1.1rem;margin-bottom:1.25rem;position:relative;padding-bottom:0.875rem}
+@media(min-width:768px){.footer-section h4{font-size:1.2rem;margin-bottom:1.5rem}}
+.footer-section h4::after{content:'';position:absolute;bottom:0;left:0;width:40px;height:3px;background:var(--primary)}
+.footer-section ul{list-style:none}
+.footer-section li{margin-bottom:0.875rem}
+.footer-section a{color:#9ca3af;text-decoration:none;display:flex;align-items:center;gap:10px;transition:all 0.3s;font-size:0.9rem}
+.footer-section a:hover{color:white;padding-left:5px}
+.footer-contact p{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem;color:#9ca3af;font-size:0.9rem;line-height:1.6}
+.footer-contact i{color:var(--primary);margin-top:3px;flex-shrink:0}
+.footer-bottom{max-width:1400px;margin:0 auto;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:0.75rem;text-align:center;color:#6b7280;font-size:0.85rem}
+@media(min-width:768px){.footer-bottom{flex-direction:row;justify-content:space-between;text-align:left;padding-top:2rem}}
+.emergency-float{position:fixed;bottom:20px;left:20px;right:20px;background:var(--gradient-2);color:white;padding:0.875rem;border-radius:50px;font-weight:700;box-shadow:0 10px 30px rgba(245,87,108,0.5);cursor:pointer;z-index:999;animation:pulse 2s infinite;border:none;font-size:0.9rem;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+@media(min-width:768px){.emergency-float{left:30px;right:auto;width:auto;padding:1rem 2rem;font-size:1rem}}
+.whatsapp-float{position:fixed;bottom:85px;right:20px;width:55px;height:55px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.6rem;box-shadow:0 8px 25px rgba(37,211,102,0.5);cursor:pointer;z-index:998;text-decoration:none;transition:transform 0.3s;animation:pulse 3s infinite}
+@media(min-width:768px){.whatsapp-float{bottom:30px;right:30px;width:60px;height:60px}}
+.whatsapp-float:hover{transform:scale(1.15)}
+.notice-banner{background:linear-gradient(135deg,#fef3c7,#fde68a);border-bottom:3px solid var(--warning);padding:0.75rem 1rem;text-align:center;font-weight:600;font-size:0.85rem;color:#92400e}
+.notice-banner i{color:#d97706;margin-right:8px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:2000;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:640px){.modal{align-items:center;padding:2rem}}
+.modal.active{display:flex}
+.modal-content{background:white;border-radius:24px 24px 0 0;max-width:100%;width:100%;max-height:92vh;overflow-y:auto;position:relative;animation:slideUp 0.3s}
+@media(min-width:640px){.modal-content{max-width:520px;border-radius:24px;animation:modalZoom 0.3s}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes modalZoom{from{transform:scale(0.85);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-header{background:var(--gradient-1);padding:1.5rem 2rem;text-align:center;color:white;border-radius:24px 24px 0 0;position:relative}
+.modal-header h3{font-size:1.3rem;font-weight:700}
+.modal-header p{font-size:0.85rem;opacity:0.9;margin-top:4px}
+.modal-close{position:absolute;top:15px;right:15px;background:rgba(255,255,255,0.2);border:none;color:white;font-size:1.1rem;cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background 0.3s}
+.modal-close:hover{background:rgba(255,255,255,0.35)}
+.modal-body{padding:1.75rem}
+.confirmation-card{background:white;border-radius:24px 24px 0 0;padding:2rem 1.5rem;max-width:100%;width:100%;text-align:center;max-height:92vh;overflow-y:auto}
+@media(min-width:640px){.confirmation-card{border-radius:24px;max-width:600px;padding:3rem}}
+.confirmation-icon{width:90px;height:90px;background:var(--gradient-3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;color:white;font-size:2.5rem;animation:bounceIn 0.6s}
+@keyframes bounceIn{0%{transform:scale(0)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.confirmation-card h2{font-size:1.6rem;margin-bottom:0.5rem;color:var(--dark)}
+.confirmation-card>p{color:#666;margin-bottom:1.5rem}
+.appointment-details{background:#f9fafb;border-radius:16px;padding:1.25rem;margin:1.25rem 0;text-align:left;border:1px solid #e5e7eb}
+@media(min-width:640px){.appointment-details{padding:2rem}}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:0.875rem 0;border-bottom:1px solid #e5e7eb;font-size:0.9rem;gap:1rem}
+.detail-row:last-child{border-bottom:none}
+.detail-label{color:#666;font-weight:500}
+.detail-value{color:var(--dark);font-weight:700;text-align:right}
+.apt-id{background:var(--gradient-1);color:white;padding:3px 12px;border-radius:8px;font-family:monospace;font-size:0.85rem}
+.confirm-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.confirm-btns .btn{flex:1;min-width:120px}
+.toast-container{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:0.75rem;width:90%;max-width:380px}
+@media(min-width:768px){.toast-container{bottom:30px;right:30px;left:auto;transform:none;width:auto}}
+.toast{background:white;padding:1rem 1.25rem;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.2);display:flex;align-items:center;gap:0.75rem;animation:slideInUp 0.4s;border-left:4px solid}
+@media(min-width:768px){.toast{min-width:320px;animation:slideInRight 0.4s}}
+.toast.success{border-color:var(--success)}
+.toast.error{border-color:var(--accent-2)}
+@keyframes slideInUp{from{transform:translateY(80px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes slideInRight{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:3000;align-items:center;justify-content:center;padding:1rem}
+.lightbox.active{display:flex}
+.lightbox img{max-width:100%;max-height:90vh;border-radius:12px}
+.lightbox-close{position:absolute;top:20px;right:20px;background:white;border:none;width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dark)}
+@media print{.navbar,.emergency-float,.whatsapp-float,.lang-float,.footer,.hero-buttons,.confirm-btns .btn:last-child,.notice-banner{display:none!important}.confirmation-card{box-shadow:none;max-width:100%}}
+</style>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <img id="lightboxImg" src="" alt="Hospital Image">
+</div>
+
+<div class="notice-banner">
+  <i class="fas fa-star"></i>
+  <span data-en="🏥 Grand Opening — Durgapur's First Smart Hospital is Now Open! Call: +91 83485 03676" data-bn="🏥 গ্র্যান্ড ওপেনিং — দুর্গাপুরের প্রথম স্মার্ট হাসপাতাল এখন খোলা! ফোন: +91 83485 03676">🏥 Grand Opening — Durgapur's First Smart Hospital is Now Open! Call: +91 83485 03676</span>
+</div>
+
+<div class="lang-float">
+  <button class="lang-btn active" onclick="setLang('en')" id="lang-en">English</button>
+  <button class="lang-btn" onclick="setLang('bn')" id="lang-bn">বাংলা</button>
+</div>
+
+<a href="https://wa.me/918348503676" target="_blank" class="whatsapp-float" title="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo">
+      <div class="logo-icon"><i class="fas fa-heartbeat"></i></div>
+      <div class="logo-text">
+        <h1>SUSTHA JIBAN</h1>
+        <span data-en="MEDICAL CENTRE · DURGAPUR" data-bn="মেডিকেল সেন্টার · দুর্গাপুর">MEDICAL CENTRE · DURGAPUR</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="closeMenu()" data-en="Home" data-bn="হোম">Home</a></li>
+      <li><a href="#about" onclick="closeMenu()" data-en="About" data-bn="সম্পর্কে">About</a></li>
+      <li><a href="#services" onclick="closeMenu()" data-en="Services" data-bn="সেবা">Services</a></li>
+      <li><a href="#doctors" onclick="closeMenu()" data-en="Doctors" data-bn="ডাক্তার">Doctors</a></li>
+      <li><a href="#appointment" onclick="closeMenu()" data-en="Appointment" data-bn="অ্যাপয়েন্টমেন্ট">Appointment</a></li>
+      <li><a href="#gallery" onclick="closeMenu()" data-en="Gallery" data-bn="গ্যালারি">Gallery</a></li>
+      <li><a href="#contact" onclick="closeMenu()" data-en="Contact" data-bn="যোগাযোগ">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+918348503676" class="btn btn-secondary"><i class="fas fa-phone-alt"></i> Call Now</a>
+      <button class="btn btn-primary" onclick="scrollToAppt()"><i class="fas fa-calendar-plus"></i> <span data-en="Book Appointment" data-bn="অ্যাপয়েন্টমেন্ট">Book Appointment</span></button>
+    </div>
+    <button class="mobile-menu" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge"><i class="fas fa-award"></i> <span data-en="Durgapur's #1 Smart Hospital" data-bn="দুর্গাপুরের #১ স্মার্ট হাসপাতাল">Durgapur's #1 Smart Hospital</span></div>
+      <h1><span data-en="Your Health," data-bn="আপনার স্বাস্থ্য,">Your Health,</span> <span style="color:#ffd700" data-en="Our Priority" data-bn="আমাদের অগ্রাধিকার">Our Priority</span></h1>
+      <p data-en="Welcome to Sustha Jiban Medical Centre — Durgapur's first and most advanced Smart Hospital. State-of-the-art technology, expert doctors, and compassionate care — all under one roof." data-bn="সুস্থ জীবন মেডিকেল সেন্টারে স্বাগতম — দুর্গাপুরের প্রথম এবং সবচেয়ে উন্নত স্মার্ট হাসপাতাল। অত্যাধুনিক প্রযুক্তি, বিশেষজ্ঞ ডাক্তার এবং সহানুভূতিশীল যত্ন।">Welcome to Sustha Jiban Medical Centre — Durgapur's first and most advanced Smart Hospital. State-of-the-art technology, expert doctors, and compassionate care — all under one roof.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="scrollToAppt()"><i class="fas fa-calendar-check"></i> <span data-en="Book Appointment" data-bn="অ্যাপয়েন্টমেন্ট বুক করুন">Book Appointment</span></button>
+        <a href="#doctors" class="btn btn-hero-secondary"><i class="fas fa-user-md"></i> <span data-en="Meet Our Doctors" data-bn="আমাদের ডাক্তারদের দেখুন">Meet Our Doctors</span></a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card-hero"><h3 class="counter" data-target="20">0</h3><p data-en="Expert Doctors" data-bn="বিশেষজ্ঞ ডাক্তার">Expert Doctors</p></div>
+        <div class="stat-card-hero"><h3>24/7</h3><p data-en="Hours Service" data-bn="ঘণ্টা সেবা">Hours Service</p></div>
+        <div class="stat-card-hero"><h3 class="counter" data-target="15000">0</h3><p data-en="Happy Patients" data-bn="সুখী রোগী">Happy Patients</p></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://i.postimg.cc/BQmy3zhY/20260218_164844.jpg" alt="Sustha Jiban Medical Centre" loading="eager">
+      <div class="opening-badge">
+        <span style="font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.8);font-weight:600">DURGAPUR'S</span>
+        <span style="font-size:0.75rem;color:#fff;font-weight:700;margin-top:2px">1ST</span>
+        <strong style="font-size:1.5rem;color:#fff;margin:2px 0;line-height:1">SMART</strong>
+        <span style="font-size:0.6rem;color:rgba(255,255,255,0.9);font-weight:500;letter-spacing:1px">HOSPITAL</span>
+        <i class="fas fa-hospital" style="color:rgba(255,255,255,0.9);font-size:1rem;margin-top:4px"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad bg-white" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-award"></i> <span data-en="Why Choose Us" data-bn="কেন আমাদের বেছে নেবেন">Why Choose Us</span></span>
+      <h2 data-en="Comprehensive Healthcare Services" data-bn="ব্যাপক স্বাস্থ্যসেবা">Comprehensive Healthcare Services</h2>
+      <p data-en="Patient-centered care with the highest standards of medical excellence" data-bn="চিকিৎসা উৎকর্ষতার সর্বোচ্চ মানদণ্ডে রোগী-কেন্দ্রিক যত্ন">Patient-centered care with the highest standards of medical excellence</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-user-md"></i></div><h3 data-en="Expert Physicians" data-bn="বিশেষজ্ঞ চিকিৎসক">Expert Physicians</h3><p data-en="Highly qualified doctors from India's premier institutions with years of experience." data-bn="ভারতের শীর্ষ প্রতিষ্ঠান থেকে বছরের অভিজ্ঞতা সম্পন্ন অত্যন্ত যোগ্য ডাক্তার।">Highly qualified doctors from India's premier institutions with years of experience.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-flask"></i></div><h3 data-en="Modern Pathology Lab" data-bn="আধুনিক প্যাথলজি ল্যাব">Modern Pathology Lab</h3><p data-en="State-of-the-art diagnostic laboratory with accurate and fast results." data-bn="সঠিক এবং দ্রুত ফলাফল সহ অত্যাধুনিক ডায়াগনস্টিক ল্যাবরেটরি।">State-of-the-art diagnostic laboratory with accurate and fast results.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-procedures"></i></div><h3 data-en="Modular Operation Theatre" data-bn="মডুলার অপারেশন থিয়েটার">Modular Operation Theatre</h3><p data-en="Fully equipped modular OT with advanced surgical technology and sterile environment." data-bn="উন্নত সার্জিক্যাল প্রযুক্তি সহ সম্পূর্ণ সজ্জিত মডুলার ওটি।">Fully equipped modular OT with advanced surgical technology.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:var(--gradient-2)"><i class="fas fa-ambulance"></i></div><h3 data-en="24/7 Emergency Care" data-bn="২৪/৭ জরুরী সেবা">24/7 Emergency Care</h3><p data-en="Round-the-clock emergency services with experienced medical staff always ready." data-bn="সর্বদা প্রস্তুত অভিজ্ঞ চিকিৎসা কর্মীদের সাথে সার্বক্ষণিক জরুরী সেবা।">Round-the-clock emergency services with experienced medical staff.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-x-ray"></i></div><h3 data-en="Digital Imaging" data-bn="ডিজিটাল ইমেজিং">Digital Imaging</h3><p data-en="Digital X-Ray, USG and advanced imaging for precise and reliable diagnosis." data-bn="সঠিক রোগ নির্ণয়ের জন্য ডিজিটাল এক্স-রে, ইউএসজি এবং উন্নত ইমেজিং।">Digital X-Ray, USG and advanced imaging for precise diagnosis.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:var(--gradient-3)"><i class="fas fa-pills"></i></div><h3 data-en="24/7 In-House Pharmacy" data-bn="২৪/৭ ইন-হাউস ফার্মেসি">24/7 In-House Pharmacy</h3><p data-en="On-site pharmacy stocked with all essential medicines available round the clock." data-bn="সমস্ত প্রয়োজনীয় ওষুধ সহ অন-সাইট ফার্মেসি সার্বক্ষণিক পাওয়া যায়।">On-site pharmacy stocked with essential medicines round the clock.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-banner">
+  <div class="stats-banner-grid">
+    <div class="banner-stat"><h3 class="counter2" data-target="15000">0</h3><p data-en="Happy Patients" data-bn="সুখী রোগী">Happy Patients</p></div>
+    <div class="banner-stat"><h3 class="counter2" data-target="20">0</h3><p data-en="Expert Doctors" data-bn="বিশেষজ্ঞ ডাক্তার">Expert Doctors</p></div>
+    <div class="banner-stat"><h3>24/7</h3><p data-en="Emergency Ready" data-bn="জরুরী প্রস্তুত">Emergency Ready</p></div>
+    <div class="banner-stat"><h3 class="counter2" data-target="10">0</h3><p data-en="Specialities" data-bn="বিশেষত্ব">Specialities</p></div>
+  </div>
+</div>
+
+<section class="section-pad bg-gray" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-hospital"></i> <span data-en="Our Services" data-bn="আমাদের সেবা">Our Services</span></span>
+      <h2 data-en="What We Offer" data-bn="আমরা কী অফার করি">What We Offer</h2>
+      <p data-en="Complete medical care from diagnosis to treatment under one roof" data-bn="এক ছাদের নিচে রোগ নির্ণয় থেকে চিকিৎসা পর্যন্ত সম্পূর্ণ চিকিৎসা সেবা">Complete medical care from diagnosis to treatment under one roof</p>
+    </div>
+    <div class="services-detail">
+      <div class="service-item"><i class="fas fa-tooth" style="color:var(--primary)"></i><h4 data-en="Dental Care" data-bn="দন্ত্য চিকিৎসা">Dental Care</h4><p data-en="Dental surgery, root canal, implants, fillings & cosmetic dentistry" data-bn="দন্ত্য সার্জারি, রুট ক্যানাল, ইমপ্লান্ট, ফিলিংস ও কসমেটিক ডেন্টিস্ট্রি">Dental surgery, root canal, implants & cosmetic dentistry</p></div>
+      <div class="service-item"><i class="fas fa-brain" style="color:#7c3aed"></i><h4 data-en="Neurosurgery" data-bn="নিউরোসার্জারি">Neurosurgery</h4><p data-en="Advanced brain & spine surgery by expert neurosurgeons" data-bn="বিশেষজ্ঞ নিউরোসার্জনদের দ্বারা উন্নত মস্তিষ্ক ও মেরুদণ্ড সার্জারি">Advanced brain & spine surgery by expert neurosurgeons</p></div>
+      <div class="service-item"><i class="fas fa-lungs" style="color:#0ea5e9"></i><h4 data-en="Chest / Pulmonology" data-bn="বক্ষ রোগ">Chest / Pulmonology</h4><p data-en="Asthma, COPD, TB, respiratory diseases & lung conditions" data-bn="হাঁপানি, সিওপিডি, টিবি, শ্বাসযন্ত্রের রোগ ও ফুসফুসের অবস্থা">Asthma, COPD, TB, respiratory & lung conditions</p></div>
+      <div class="service-item"><i class="fas fa-ear-listen" style="color:#f59e0b"></i><h4 data-en="ENT Specialist" data-bn="নাক কান গলা">ENT Specialist</h4><p data-en="Ear, nose & throat treatments including hearing & sinusitis" data-bn="কান, নাক ও গলার চিকিৎসা, শ্রবণ ও সাইনোসাইটিস সহ">Ear, nose & throat, hearing & sinusitis treatments</p></div>
+      <div class="service-item"><i class="fas fa-venus" style="color:#ec4899"></i><h4 data-en="Gynecology" data-bn="গাইনেকোলজি">Gynecology</h4><p data-en="Women's health, antenatal care, delivery & gynecological surgery" data-bn="মহিলাদের স্বাস্থ্য, প্রসবপূর্ব যত্ন, প্রসব ও স্ত্রীরোগ সংক্রান্ত অস্ত্রোপচার">Women's health, pregnancy care & gynecological surgery</p></div>
+      <div class="service-item"><i class="fas fa-heartbeat" style="color:#ef4444"></i><h4 data-en="Critical Care / ICU" data-bn="ক্রিটিক্যাল কেয়ার">Critical Care / ICU</h4><p data-en="Intensive care with 24/7 monitoring & life support systems" data-bn="২৪/৭ পর্যবেক্ষণ ও জীবন সহায়তা সিস্টেম সহ নিবিড় পরিচর্যা">ICU with 24/7 monitoring & life support systems</p></div>
+      <div class="service-item"><i class="fas fa-flask" style="color:#10b981"></i><h4 data-en="Pathology & Lab" data-bn="প্যাথলজি ও ল্যাব">Pathology & Lab</h4><p data-en="Complete blood tests, culture tests & all diagnostic investigations" data-bn="সম্পূর্ণ রক্ত পরীক্ষা, কালচার টেস্ট ও সমস্ত ডায়াগনস্টিক পরীক্ষা">Blood tests, cultures & all diagnostic investigations</p></div>
+      <div class="service-item"><i class="fas fa-x-ray" style="color:#6366f1"></i><h4 data-en="Radiology / Imaging" data-bn="রেডিওলজি">Radiology / Imaging</h4><p data-en="Digital X-Ray, Ultrasound (USG) & advanced imaging services" data-bn="ডিজিটাল এক্স-রে, আলট্রাসাউন্ড (ইউএসজি) ও উন্নত ইমেজিং সেবা">Digital X-Ray, Ultrasound & advanced imaging</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad bg-white" id="about">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-image">
+        <img src="https://i.postimg.cc/BQmy3zhY/20260218_164844.jpg" alt="Sustha Jiban Medical Centre" loading="lazy">
+        <div class="happy-badge">
+          <div class="num">15K+</div>
+          <div class="lbl">Happy Patients</div>
+          <div style="font-size:0.7rem;color:#c4b5fd;margin-top:2px">Trusted Care</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-tag"><i class="fas fa-info-circle"></i> <span data-en="About Us" data-bn="আমাদের সম্পর্কে">About Us</span></span>
+        <h2 data-en="Leading Healthcare Excellence in Durgapur" data-bn="দুর্গাপুরে স্বাস্থ্যসেবার নতুন মানদণ্ড">Leading Healthcare Excellence in Durgapur</h2>
+        <p data-en="Sustha Jiban Medical Centre is proud to be Durgapur's first and most advanced Smart Hospital, pioneering the integration of cutting-edge technology with world-class medical expertise. As the region's premier healthcare destination, we have set a new benchmark in patient care." data-bn="সুস্থ জীবন মেডিকেল সেন্টার গর্বের সাথে দুর্গাপুরের প্রথম এবং সবচেয়ে উন্নত স্মার্ট হাসপাতাল, বিশ্বমানের চিকিৎসা দক্ষতার সাথে অত্যাধুনিক প্রযুক্তির সংযোগকে অগ্রণী করে।">Sustha Jiban Medical Centre is proud to be Durgapur's first and most advanced Smart Hospital, pioneering the integration of cutting-edge technology with world-class medical expertise. As the region's premier healthcare destination, we have set a new benchmark in patient care.</p>
+        <p data-en="We bring together a distinguished team of medical professionals with extensive experience from India's premier healthcare institutions. Our specialists are dedicated caregivers who understand that true healing goes beyond treatment to encompass empathy, communication, and personalized attention." data-bn="আমরা ভারতের শীর্ষ স্বাস্থ্যসেবা প্রতিষ্ঠানগুলো থেকে বিস্তৃত অভিজ্ঞতা সম্পন্ন বিশিষ্ট চিকিৎসা পেশাদারদের একটি দল গঠন করেছি।">We bring together a distinguished team of medical professionals with extensive experience from India's premier healthcare institutions. Our specialists understand that true healing goes beyond treatment to encompass empathy, communication, and personalized attention.</p>
+        <p data-en="From advanced diagnostics and modern surgical suites to comfortable patient rooms and 24/7 emergency services — every aspect reflects our unwavering commitment to quality. Transparent pricing and patient-first policies ensure exceptional healthcare is accessible to all." data-bn="আধুনিক ডায়াগনস্টিক এবং সার্জিক্যাল স্যুট থেকে আরামদায়ক রোগী কক্ষ এবং ২৪/৭ জরুরী সেবা পর্যন্ত — প্রতিটি দিকই গুণমানের প্রতি আমাদের অটুট প্রতিশ্রুতিকে প্রতিফলিত করে।">From advanced diagnostics and modern surgical suites to comfortable patient rooms and 24/7 emergency services — every aspect reflects our commitment to quality and accessible healthcare.</p>
+        <div class="about-features">
+          <div class="about-feature"><i class="fas fa-check-circle"></i><span data-en="24/7 Emergency Services" data-bn="২৪/৭ জরুরী সেবা">24/7 Emergency Services</span></div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i><span data-en="Advanced Diagnostic Lab" data-bn="আধুনিক ডায়াগনস্টিক ল্যাব">Advanced Diagnostic Lab</span></div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i><span data-en="Experienced Specialists" data-bn="অভিজ্ঞ বিশেষজ্ঞ">Experienced Specialists</span></div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i><span data-en="Affordable Treatment" data-bn="সাশ্রয়ী মূল্যের চিকিৎসা">Affordable Treatment</span></div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i><span data-en="Modern Infrastructure" data-bn="আধুনিক অবকাঠামো">Modern Infrastructure</span></div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i><span data-en="Patient-First Approach" data-bn="রোগী-প্রথম পদ্ধতি">Patient-First Approach</span></div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i><span data-en="Hygienic Environment" data-bn="স্বাস্থ্যকর পরিবেশ">Hygienic Environment</span></div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i><span data-en="Transparent Pricing" data-bn="স্বচ্ছ মূল্য নির্ধারণ">Transparent Pricing</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad bg-light" id="doctors">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-user-md"></i> <span data-en="Our Specialists" data-bn="আমাদের বিশেষজ্ঞ">Our Specialists</span></span>
+      <h2 data-en="Meet Our Expert Doctors" data-bn="আমাদের বিশেষজ্ঞ ডাক্তারদের সাথে পরিচিত হন">Meet Our Expert Doctors</h2>
+      <p data-en="Experienced healthcare professionals dedicated to your wellbeing" data-bn="আপনার সুস্থতার জন্য নিবেদিত অভিজ্ঞ স্বাস্থ্যসেবা পেশাদার">Experienced healthcare professionals dedicated to your wellbeing</p>
+    </div>
+    <div class="doctor-filters">
+      <button class="filter-chip active" onclick="filterDoctors('all',this)">All Doctors</button>
+      <button class="filter-chip" onclick="filterDoctors('Daily',this)">Daily</button>
+      <button class="filter-chip" onclick="filterDoctors('Sunday',this)">Sunday</button>
+      <button class="filter-chip" onclick="filterDoctors('Monday',this)">Monday</button>
+      <button class="filter-chip" onclick="filterDoctors('Friday',this)">Friday</button>
+      <button class="filter-chip" onclick="filterDoctors('Saturday',this)">Saturday</button>
+    </div>
+    <div class="doctors-grid" id="doctorsGrid"></div>
+  </div>
+</section>
+
+<section class="appointment" id="appointment">
+  <div class="appointment-container">
+    <div class="appointment-content">
+      <h2 data-en="Book Your Appointment" data-bn="আপনার অ্যাপয়েন্টমেন্ট বুক করুন">Book Your Appointment</h2>
+      <p data-en="Schedule your visit with our expert doctors. We'll contact you to confirm your appointment." data-bn="আমাদের বিশেষজ্ঞ ডাক্তারদের সাথে আপনার ভিজিট শিডিউল করুন। আমরা আপনার অ্যাপয়েন্টমেন্ট নিশ্চিত করতে যোগাযোগ করব।">Schedule your visit with our expert doctors. We'll contact you to confirm your appointment.</p>
+      <div class="contact-features">
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-phone-alt"></i></div><div><h4 data-en="Phone / WhatsApp" data-bn="ফোন / হোয়াটসঅ্যাপ">Phone / WhatsApp</h4><p>+91 83485 03676 &nbsp;|&nbsp; +91 76791 43850</p></div></div>
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><h4>Email</h4><p>Contact.susthajiban@gmail.com</p></div></div>
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4 data-en="Location" data-bn="অবস্থান">Location</h4><p>Durgapur, Itahar, Uttar Dinajpur, West Bengal – 733143</p></div></div>
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-clock"></i></div><div><h4 data-en="Timing" data-bn="সময়">Timing</h4><p data-en="24/7 Emergency | OPD: 8 AM – 8 PM" data-bn="২৪/৭ জরুরী | ওপিডি: সকাল ৮টা – রাত ৮টা">24/7 Emergency | OPD: 8 AM – 8 PM</p></div></div>
+      </div>
+    </div>
+    <div class="appointment-form">
+      <div class="form-header">
+        <h3 data-en="📅 Book Appointment" data-bn="📅 অ্যাপয়েন্টমেন্ট বুক করুন">📅 Book Appointment</h3>
+        <p data-en="Fill in your details — we'll confirm via phone/WhatsApp" data-bn="আপনার বিবরণ পূরণ করুন — আমরা ফোন/হোয়াটসঅ্যাপে নিশ্চিত করব">Fill in your details — we'll confirm via phone/WhatsApp</p>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label data-en="First Name *" data-bn="প্রথম নাম *">First Name *</label><input type="text" id="aptFirstName" placeholder="First name" required></div>
+        <div class="form-group"><label data-en="Last Name *" data-bn="শেষ নাম *">Last Name *</label><input type="text" id="aptLastName" placeholder="Last name" required></div>
+        <div class="form-group"><label data-en="Phone *" data-bn="ফোন *">Phone *</label><input type="tel" id="aptPhone" placeholder="+91 XXXXX XXXXX" required></div>
+        <div class="form-group"><label data-en="Age" data-bn="বয়স">Age</label><input type="number" id="aptAge" placeholder="Years" min="0" max="120"></div>
+        <div class="form-group full"><label data-en="Select Doctor *" data-bn="ডাক্তার নির্বাচন করুন *">Select Doctor *</label><select id="aptDoctor" required onchange="updateSlots()"><option value="">-- Select a Doctor --</option></select></div>
+        <div class="form-group"><label data-en="Preferred Date *" data-bn="পছন্দের তারিখ *">Preferred Date *</label><input type="date" id="aptDate" required></div>
+        <div class="form-group"><label data-en="Preferred Time *" data-bn="পছন্দের সময় *">Preferred Time *</label><select id="aptTime" required><option value="">-- Select Doctor First --</option></select></div>
+        <div class="form-group full"><label data-en="Symptoms / Reason for Visit" data-bn="লক্ষণ / ভিজিটের কারণ">Symptoms / Reason</label><textarea id="aptSymptoms" rows="3" placeholder="Describe your symptoms..."></textarea></div>
+      </div>
+      <button class="btn-submit" onclick="handleBooking()"><i class="fas fa-paper-plane"></i> <span data-en="Confirm Appointment" data-bn="অ্যাপয়েন্টমেন্ট নিশ্চিত করুন">Confirm Appointment</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad bg-white" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-images"></i> <span data-en="Our Facilities" data-bn="আমাদের সুবিধা">Our Facilities</span></span>
+      <h2 data-en="Hospital Gallery" data-bn="হাসপাতাল গ্যালারি">Hospital Gallery</h2>
+      <p data-en="Take a look at our world-class facilities and infrastructure" data-bn="আমাদের বিশ্বমানের সুবিধা এবং অবকাঠামো দেখুন">Take a look at our world-class facilities and infrastructure</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section class="section-pad bg-gray">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-quote-left"></i> <span data-en="Testimonials" data-bn="প্রশংসাপত্র">Testimonials</span></span>
+      <h2 data-en="What Our Patients Say" data-bn="আমাদের রোগীরা কী বলেন">What Our Patients Say</h2>
+    </div>
+    <div class="testimonial-slider" id="testimonialSlider"></div>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3><i class="fas fa-heartbeat"></i> Sustha Jiban</h3>
+      <p data-en="Durgapur's First Smart Super Speciality Hospital. Committed to delivering the highest quality healthcare with compassion, technology, and expertise." data-bn="দুর্গাপুরের প্রথম স্মার্ট সুপার স্পেশালিটি হাসপাতাল। সহানুভূতি, প্রযুক্তি এবং দক্ষতার সাথে সর্বোচ্চ মানের স্বাস্থ্যসেবা প্রদানে প্রতিশ্রুতিবদ্ধ।">Durgapur's First Smart Super Speciality Hospital. Committed to delivering the highest quality healthcare with compassion, technology, and expertise.</p>
+      <div class="social-links">
+        <a href="https://wa.me/918348503676" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:Contact.susthajiban@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4 data-en="Quick Links" data-bn="দ্রুত লিঙ্ক">Quick Links</h4>
+      <ul>
+        <li><a href="#home"><i class="fas fa-chevron-right"></i> <span data-en="Home" data-bn="হোম">Home</span></a></li>
+        <li><a href="#about"><i class="fas fa-chevron-right"></i> <span data-en="About Us" data-bn="আমাদের সম্পর্কে">About Us</span></a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right"></i> <span data-en="Services" data-bn="সেবা">Services</span></a></li>
+        <li><a href="#doctors"><i class="fas fa-chevron-right"></i> <span data-en="Our Doctors" data-bn="আমাদের ডাক্তার">Our Doctors</span></a></li>
+        <li><a href="#appointment"><i class="fas fa-chevron-right"></i> <span data-en="Appointment" data-bn="অ্যাপয়েন্টমেন্ট">Appointment</span></a></li>
+        <li><a href="#gallery"><i class="fas fa-chevron-right"></i> <span data-en="Gallery" data-bn="গ্যালারি">Gallery</span></a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4 data-en="Departments" data-bn="বিভাগ">Departments</h4>
+      <ul>
+        <li><a href="#services"><i class="fas fa-chevron-right"></i> <span data-en="Dental Care" data-bn="দন্ত্য চিকিৎসা">Dental Care</span></a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right"></i> <span data-en="Neurosurgery" data-bn="নিউরোসার্জারি">Neurosurgery</span></a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right"></i> <span data-en="Chest / Pulmonology" data-bn="বক্ষ রোগ">Chest / Pulmonology</span></a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right"></i> <span data-en="ENT" data-bn="নাক কান গলা">ENT</span></a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right"></i> <span data-en="Gynecology" data-bn="গাইনেকোলজি">Gynecology</span></a></li>
+        <li><a href="#services"><i class="fas fa-chevron-right"></i> <span data-en="Emergency / ICU" data-bn="জরুরী / আইসিইউ">Emergency / ICU</span></a></li>
+      </ul>
+    </div>
+    <div class="footer-section footer-contact">
+      <h4 data-en="Contact Us" data-bn="যোগাযোগ করুন">Contact Us</h4>
+      <p><i class="fas fa-map-marker-alt"></i> Durgapur, Itahar, Uttar Dinajpur, West Bengal – 733143</p>
+      <p><i class="fas fa-phone"></i> +91 83485 03676</p>
+      <p><i class="fas fa-phone"></i> +91 76791 43850</p>
+      <p><i class="fas fa-envelope"></i> Contact.susthajiban@gmail.com</p>
+      <p><i class="fas fa-clock"></i> <span data-en="OPD: 8 AM – 8 PM | Emergency: 24/7" data-bn="ওপিডি: সকাল ৮টা – রাত ৮টা | জরুরী: ২৪/৭">OPD: 8 AM – 8 PM | Emergency: 24/7</span></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sustha Jiban Medical Centre. All rights reserved.</p>
+    <p data-en="Durgapur's First Smart Hospital 🏥" data-bn="দুর্গাপুরের প্রথম স্মার্ট হাসপাতাল 🏥">Durgapur's First Smart Hospital 🏥</p>
+  </div>
+</footer>
+
+<a href="tel:+918348503676" class="emergency-float">
+  <i class="fas fa-phone-alt"></i>
+  <span data-en="🚨 Emergency: +91 83485 03676" data-bn="🚨 জরুরী: +91 83485 03676">🚨 Emergency: +91 83485 03676</span>
+</a>
+
+<div class="modal" id="confirmationModal">
+  <div class="confirmation-card">
+    <div class="confirmation-icon"><i class="fas fa-check"></i></div>
+    <h2 data-en="Appointment Booked!" data-bn="অ্যাপয়েন্টমেন্ট বুক হয়েছে!">Appointment Booked!</h2>
+    <p data-en="We'll call you on WhatsApp/Phone to confirm your visit." data-bn="আমরা আপনার ভিজিট নিশ্চিত করতে হোয়াটসঅ্যাপ/ফোনে কল করব।">We'll call you on WhatsApp/Phone to confirm your visit.</p>
+    <div class="appointment-details" id="confirmationDetails"></div>
+    <div class="confirm-btns">
+      <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+      <button class="btn btn-secondary" onclick="closeModal('confirmationModal')"><i class="fas fa-times"></i> Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="doctorModal">
+  <div class="modal-content" style="max-width:480px">
+    <div class="modal-header" id="dMH"><h3 id="dMName">Doctor</h3><p id="dMSpec">Specialty</p><button class="modal-close" onclick="closeModal('doctorModal')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body" id="dMBody"></div>
+  </div>
+</div>
+
+<script>
+const LANG_KEY='sjmc_lang';
+const S={lang:localStorage.getItem(LANG_KEY)||'en',tIdx:0,tTimer:null,filter:'all'};
+
+const DOCTORS=[
+  {id:1,name:"Dr. Abhishek Das",nameBn:"ডাঃ অভিষেক দাস",qual:"BDS, MDS",qualBn:"বিডিএস, এমডিএস",spec:"Dental Surgeon",specBn:"দন্ত্য চিকিৎসক",timing:"Everyday 10:00 AM – 2:00 PM",timingBn:"প্রতিদিন সকাল ১০টা – দুপুর ২টা",days:"Daily",daysBn:"প্রতিদিন",icon:"fas fa-tooth",color:"#667eea",exp:"10+ Years",info:"Specialist in dental surgery, root canal treatment, dental implants, crowns, bridges and cosmetic dentistry."},
+  {id:2,name:"Dr. Bishwajit Ghosh",nameBn:"ডাঃ বিশ্বজিৎ ঘোষ",qual:"MBBS",qualBn:"এমবিবিএস",spec:"General Physician",specBn:"জেনারেল ফিজিশিয়ান",timing:"Every Sunday 2:00 PM onwards",timingBn:"প্রতি রবিবার দুপুর ২টা থেকে",days:"Sunday",daysBn:"রবিবার",icon:"fas fa-stethoscope",color:"#764ba2",exp:"8+ Years",info:"General medicine, fever management, diabetes, hypertension, routine check-ups and preventive care."},
+  {id:3,name:"Dr. Prodip Kumar Sarkar",nameBn:"ডাঃ প্রদীপ কুমার সরকার",qual:"MBBS, MD",qualBn:"এমবিবিএস, এমডি",spec:"Specialist Physician",specBn:"বিশেষজ্ঞ ফিজিশিয়ান",timing:"Every Sunday 6:00 PM onwards",timingBn:"প্রতি রবিবার সন্ধ্যা ৬টা থেকে",days:"Sunday",daysBn:"রবিবার",icon:"fas fa-user-md",color:"#f093fb",exp:"15+ Years",info:"Internal medicine specialist treating complex medical conditions, chronic diseases and multi-system disorders."},
+  {id:4,name:"Dr. Santu Hossain",nameBn:"ডাঃ সন্তু হোসেন",qual:"MBBS, MD",qualBn:"এমবিবিএস, এমডি",spec:"Chest Specialist",specBn:"বক্ষ রোগ বিশেষজ্ঞ",timing:"Every Monday 4:00 PM onwards",timingBn:"প্রতি সোমবার বিকেল ৪টা থেকে",days:"Monday",daysBn:"সোমবার",icon:"fas fa-lungs",color:"#0ea5e9",exp:"12+ Years",info:"Expert in respiratory diseases, asthma, COPD, tuberculosis, interstitial lung disease and sleep disorders."},
+  {id:5,name:"Dr. Soumya Ray",nameBn:"ডাঃ সৌম্য রায়",qual:"MBBS, MS",qualBn:"এমবিবিএস, এমএস",spec:"ENT Specialist",specBn:"নাক, কান, গলা বিশেষজ্ঞ",timing:"Every Monday 4:00 PM onwards",timingBn:"প্রতি সোমবার বিকেল ৪টা থেকে",days:"Monday",daysBn:"সোমবার",icon:"fas fa-ear-listen",color:"#f59e0b",exp:"9+ Years",info:"ENT specialist treating hearing disorders, sinusitis, tonsillitis, nasal polyps, ear infections and throat conditions."},
+  {id:6,name:"Dr. Amit Agarwal",nameBn:"ডাঃ অমিত আগারওয়াল",qual:"MBBS, DNB (Critical Care)",qualBn:"এমবিবিএস, ডিএনবি (ক্রিটিক্যাল কেয়ার)",spec:"Critical Care Specialist",specBn:"ক্রিটিক্যাল কেয়ার বিশেষজ্ঞ",timing:"1st & 3rd Saturday — On Call",timingBn:"১ম ও ৩য় শনিবার — অন কল",days:"Saturday",daysBn:"শনিবার",icon:"fas fa-heartbeat",color:"#ef4444",exp:"14+ Years",info:"ICU and critical care specialist managing life-threatening emergencies, organ failure and post-surgical critical care."},
+  {id:7,name:"Dr. Sayak Chattopadhyay",nameBn:"ডাঃ সায়ক চট্টোপাধ্যায়",qual:"MBBS, MS, MCH (Neuro)",qualBn:"এমবিবিএস, এমএস, এমসিএইচ (নিউরো)",spec:"Neurosurgeon",specBn:"নিউরোসার্জন",timing:"Every Friday 10:00 AM onwards",timingBn:"প্রতি শুক্রবার সকাল ১০টা থেকে",days:"Friday",daysBn:"শুক্রবার",icon:"fas fa-brain",color:"#7c3aed",exp:"16+ Years",info:"Advanced neurosurgery for brain tumors, spine disorders, head injuries, hydrocephalus and stroke management."},
+  {id:8,name:"Dr. Ayesha Chakraborty",nameBn:"ডাঃ আয়েশা চক্রবর্তী",qual:"MBBS, MS (Gyn & Obs)",qualBn:"এমবিবিএস, এমএস (গাইনেকোলজি)",spec:"Gynecologist & Obstetrician",specBn:"গাইনেকোলজিস্ট ও অবস্টেট্রিশিয়ান",timing:"Every Sunday — Morning Batch",timingBn:"প্রতি রবিবার — মর্নিং ব্যাচ",days:"Sunday",daysBn:"রবিবার",icon:"fas fa-venus",color:"#ec4899",exp:"11+ Years",info:"Women's health specialist in antenatal care, normal delivery, C-section, infertility and gynecological surgery."}
+];
+
+const TESTIMONIALS=[
+  {name:"Rajesh Kumar",text:"Excellent service and caring doctors. The hospital is clean, modern, and staff is professional. Highly recommended for the whole family!",textBn:"চমৎকার সেবা এবং যত্নশীল ডাক্তার। হাসপাতালটি পরিষ্কার, আধুনিক। পুরো পরিবারের জন্য অত্যন্ত সুপারিশযোগ্য!",rating:5},
+  {name:"Sunita Ghosh",text:"Best hospital in Durgapur area. The doctors are knowledgeable and diagnostic facilities are excellent. Staff is very cooperative.",textBn:"দুর্গাপুর এলাকার সেরা হাসপাতাল। ডাক্তাররা জ্ঞানসম্পন্ন এবং ডায়াগনস্টিক সুবিধা চমৎকার। স্টাফ খুব সহযোগী।",rating:5},
+  {name:"Amit Sen",text:"Emergency services here saved my father's life. Response was fast and ICU care was outstanding. Forever grateful to the team!",textBn:"এখানের জরুরী সেবা আমার বাবার জীবন বাঁচিয়েছে। সাড়া দেওয়া দ্রুত ছিল এবং আইসিইউ যত্ন অসাধারণ ছিল।",rating:5},
+  {name:"Priya Sharma",text:"Very clean environment. Dr. Ayesha Chakraborty is an amazing gynecologist. She made me comfortable throughout my pregnancy. Excellent care!",textBn:"খুব পরিষ্কার পরিবেশ। ডাঃ আয়েশা চক্রবর্তী অসাধারণ গাইনেকোলজিস্ট। তিনি আমাকে গর্ভাবস্থা জুড়ে আরামদায়ক করেছেন।",rating:5},
+  {name:"Mohammad Iqbal",text:"Dr. Santu Hossain treated my severe asthma very effectively. Pathology lab gave quick accurate reports. Wonderful hospital experience.",textBn:"ডাঃ সন্তু হোসেন আমার তীব্র হাঁপানি খুব কার্যকরভাবে চিকিৎসা করেছেন। প্যাথলজি ল্যাব দ্রুত সঠিক রিপোর্ট দিয়েছে।",rating:5},
+  {name:"Kabita Das",text:"Dr. Sayak Chattopadhyay performed neurosurgery on my husband with exceptional skill. Post-operative care was wonderful. True Smart Hospital!",textBn:"ডাঃ সায়ক চট্টোপাধ্যায় আমার স্বামীর নিউরোসার্জারি অসাধারণ দক্ষতায় করেছেন। অপারেশন-পরবর্তী যত্ন অসাধারণ ছিল।",rating:5}
+];
+
+const GALLERY=[
+  {url:'https://i.postimg.cc/zXxMNQdF/20260218_164437.jpg',title:'Hospital Waiting Area',titleBn:'ওয়েটিং এরিয়া'},
+  {url:'https://i.postimg.cc/4NWMG088/20260218_164625.jpg',title:'Reception Desk',titleBn:'রিসেপশন ডেস্ক'},
+  {url:'https://i.postimg.cc/3Jt6hqL2/20260218-164203.jpg',title:'Dental Care Unit',titleBn:'ডেন্টাল কেয়ার ইউনিট'},
+  {url:'https://i.postimg.cc/VLKTwh7R/20260218-164015.jpg',title:'Patient Room',titleBn:'রোগীর কক্ষ'},
+  {url:'https://i.postimg.cc/jdM9T189/20260218-164757.jpg',title:'In-House Pharmacy',titleBn:'ইন-হাউস ফার্মেসি'},
+  {url:'https://i.postimg.cc/c4FjWzDc/20260218-164531.jpg',title:'Doctor Consultation Room',titleBn:'ডাক্তার পরামর্শ কক্ষ'},
+  {url:'https://i.postimg.cc/BQmy3zhY/20260218_164844.jpg',title:'Hospital Building',titleBn:'হাসপাতাল ভবন'}
+];
+
+const SLOTS=['08:00 AM','08:30 AM','09:00 AM','09:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','12:30 PM','02:00 PM','02:30 PM','03:00 PM','03:30 PM','04:00 PM','04:30 PM','05:00 PM','05:30 PM','06:00 PM','06:30 PM','07:00 PM','07:30 PM'];
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderDoctors('all');
+  renderGallery();
+  renderTestimonials();
+  initCounters();
+  populateDocSelect();
+  applyLang(S.lang);
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('aptDate').min=today;
+  document.getElementById('aptDate').value=today;
+});
+
+function setLang(l){
+  S.lang=l;localStorage.setItem(LANG_KEY,l);
+  document.getElementById('lang-en').classList.toggle('active',l==='en');
+  document.getElementById('lang-bn').classList.toggle('active',l==='bn');
+  applyLang(l);
+  renderDoctors(S.filter);
+  renderTestimonials();
+}
+function applyLang(l){
+  document.querySelectorAll('[data-en][data-bn]').forEach(el=>{
+    const v=el.getAttribute('data-'+l);
+    if(v!==null)el.textContent=v;
+  });
+}
+
+function filterDoctors(f,btn){
+  S.filter=f;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderDoctors(f);
+}
+
+function renderDoctors(f){
+  const g=document.getElementById('doctorsGrid');
+  const en=S.lang==='en';
+  const list=f==='all'?DOCTORS:DOCTORS.filter(d=>d.days===f);
+  if(!list.length){
+    g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:3rem;color:#666"><i class="fas fa-user-md" style="font-size:3rem;color:#ddd;display:block;margin-bottom:1rem"></i>${en?'No doctors available on this day.':'এই দিনে কোনো ডাক্তার উপলব্ধ নেই।'}</div>`;
+    return;
+  }
+  g.innerHTML=list.map(d=>`
+    <div class="doctor-card">
+      <div class="doctor-header" style="background:linear-gradient(135deg,${d.color}22,${d.color}55)">
+        <div class="doctor-avatar" style="color:${d.color}"><i class="${d.icon}"></i></div>
+      </div>
+      <div class="doctor-body">
+        <div class="days-badge"><i class="fas fa-calendar-day"></i> ${en?d.days:d.daysBn}</div>
+        <h3>${en?d.name:d.nameBn}</h3>
+        <span class="doctor-qualification"><i class="fas fa-graduation-cap"></i> ${en?d.qual:d.qualBn}</span>
+        <div class="doctor-meta">
+          <span><i class="fas fa-stethoscope" style="color:${d.color}"></i> ${en?d.spec:d.specBn}</span>
+          <span><i class="fas fa-trophy" style="color:#f59e0b"></i> ${d.exp} ${en?'Experience':'অভিজ্ঞতা'}</span>
+        </div>
+        <div class="doctor-timing">
+          <strong><i class="fas fa-clock"></i> ${en?'Available':'উপলব্ধ'}</strong>
+          <p>${en?d.timing:d.timingBn}</p>
+        </div>
+        <div class="doctor-footer">
+          <button class="btn btn-secondary" onclick="showDoc(${d.id})"><i class="fas fa-info-circle"></i> ${en?'Details':'বিবরণ'}</button>
+          <button class="btn btn-primary" onclick="bookDoc('${d.name}')"><i class="fas fa-calendar-plus"></i> ${en?'Book':'বুক'}</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function showDoc(id){
+  const d=DOCTORS.find(x=>x.id===id);const en=S.lang==='en';
+  document.getElementById('dMName').textContent=en?d.name:d.nameBn;
+  document.getElementById('dMSpec').textContent=en?d.spec:d.specBn;
+  document.getElementById('dMH').style.background=`linear-gradient(135deg,${d.color},${d.color}cc)`;
+  document.getElementById('dMBody').innerHTML=`
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="width:100px;height:100px;background:linear-gradient(135deg,${d.color}22,${d.color}55);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:3rem;color:${d.color}"><i class="${d.icon}"></i></div>
+      <span class="doctor-qualification"><i class="fas fa-graduation-cap"></i> ${en?d.qual:d.qualBn}</span>
+    </div>
+    <div style="background:#f9fafb;border-radius:14px;padding:1.25rem;margin-bottom:1.25rem">
+      <div style="display:flex;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid #e5e7eb"><span style="color:#666">${en?'Specialty':'বিশেষত্ব'}</span><strong>${en?d.spec:d.specBn}</strong></div>
+      <div style="display:flex;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid #e5e7eb"><span style="color:#666">${en?'Experience':'অভিজ্ঞতা'}</span><strong>${d.exp}</strong></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:.75rem 0;border-bottom:1px solid #e5e7eb;gap:1rem"><span style="color:#666;flex-shrink:0">${en?'Available':'উপলব্ধ'}</span><strong style="color:#d97706;text-align:right">${en?d.timing:d.timingBn}</strong></div>
+      <div style="padding:.75rem 0"><span style="color:#666;display:block;margin-bottom:.5rem">${en?'About':'সম্পর্কে'}</span><p style="color:#333;line-height:1.7;font-size:.9rem">${d.info}</p></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="closeModal('doctorModal');bookDoc('${d.name}')"><i class="fas fa-calendar-plus"></i> ${en?'Book Appointment':'অ্যাপয়েন্টমেন্ট বুক করুন'}</button>`;
+  openModal('doctorModal');
+}
+
+function renderGallery(){
+  document.getElementById('galleryGrid').innerHTML=GALLERY.map(img=>`
+    <div class="gallery-item" onclick="openLB('${img.url}')">
+      <img src="${img.url}" alt="${img.title}" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-expand-alt"></i><h4>${S.lang==='en'?img.title:img.titleBn}</h4></div>
+    </div>`).join('');
+}
+
+function renderTestimonials(){
+  const en=S.lang==='en';
+  document.getElementById('testimonialSlider').innerHTML=TESTIMONIALS.map((t,i)=>`
+    <div class="testimonial-card${i===S.tIdx?' active':''}">
+      <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+      <p class="testimonial-text">"${en?t.text:t.textBn}"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">${t.name.charAt(0)}</div>
+        <div class="author-info"><h4>${t.name}</h4><div class="stars">${'<i class="fas fa-star"></i>'.repeat(t.rating)}</div></div>
+      </div>
+    </div>`).join('');
+  document.getElementById('sliderDots').innerHTML=TESTIMONIALS.map((_,i)=>`<div class="dot${i===S.tIdx?' active':''}" onclick="goT(${i})"></div>`).join('');
+  if(S.tTimer)clearInterval(S.tTimer);
+  S.tTimer=setInterval(()=>goT((S.tIdx+1)%TESTIMONIALS.length),5000);
+}
+
+function goT(i){
+  S.tIdx=i;
+  document.querySelectorAll('.testimonial-card').forEach((c,idx)=>c.classList.toggle('active',idx===i));
+  document.querySelectorAll('.dot').forEach((d,idx)=>d.classList.toggle('active',idx===i));
+}
+
+function initCounters(){
+  const anim=(el,t)=>{let c=0,inc=Math.max(1,Math.floor(t/60));const tm=setInterval(()=>{c=Math.min(c+inc,t);el.textContent=t>=1000?(c/1000).toFixed(c>=t?1:0)+'K+':c+(c>=t&&t<1000?'+':'');if(c>=t)clearInterval(tm);},30);};
+  document.querySelectorAll('.counter').forEach(el=>anim(el,parseInt(el.dataset.target)));
+  const ob=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){anim(e.target,parseInt(e.target.dataset.target));ob.unobserve(e.target);}});},{threshold:0.5});
+  document.querySelectorAll('.counter2').forEach(el=>ob.observe(el));
+}
+
+function populateDocSelect(){
+  const s=document.getElementById('aptDoctor');
+  s.innerHTML='<option value="">-- Select a Doctor --</option>'+DOCTORS.map(d=>`<option value="${d.name}">${d.name} — ${d.spec}</option>`).join('');
+}
+
+function updateSlots(){
+  const ts=document.getElementById('aptTime');const d=document.getElementById('aptDoctor').value;
+  ts.innerHTML=d?'<option value="">-- Select Time --</option>'+SLOTS.map(s=>`<option value="${s}">${s}</option>`).join(''):'<option value="">-- Select Doctor First --</option>';
+}
+
+function bookDoc(name){
+  scrollToAppt();
+  setTimeout(()=>{const s=document.getElementById('aptDoctor');s.value=name;updateSlots();s.focus();},600);
+}
+
+function handleBooking(){
+  const f=document.getElementById('aptFirstName').value.trim();
+  const l=document.getElementById('aptLastName').value.trim();
+  const ph=document.getElementById('aptPhone').value.trim();
+  const age=document.getElementById('aptAge').value.trim();
+  const doc=document.getElementById('aptDoctor').value;
+  const dt=document.getElementById('aptDate').value;
+  const tm=document.getElementById('aptTime').value;
+  const sym=document.getElementById('aptSymptoms').value.trim();
+  if(!f||!l||!ph||!doc||!dt||!tm){showToast('error','Missing Info','Please fill all required (*) fields');return;}
+  if(!/^[0-9+\s\-]{7,15}$/.test(ph)){showToast('error','Invalid Phone','Enter a valid phone number');return;}
+  const id='SJ'+Date.now().toString(36).toUpperCase().slice(-6);
+  const fd=new Date(dt).toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('confirmationDetails').innerHTML=`
+    <div class="detail-row"><span class="detail-label">Appointment ID</span><span class="detail-value apt-id">${id}</span></div>
+    <div class="detail-row"><span class="detail-label">Patient</span><span class="detail-value">${f} ${l}</span></div>
+    <div class="detail-row"><span class="detail-label">Phone</span><span class="detail-value">${ph}</span></div>
+    ${age?`<div class="detail-row"><span class="detail-label">Age</span><span class="detail-value">${age} yrs</span></div>`:''}
+    <div class="detail-row"><span class="detail-label">Doctor</span><span class="detail-value">${doc}</span></div>
+    <div class="detail-row"><span class="detail-label">Date</span><span class="detail-value">${fd}</span></div>
+    <div class="detail-row"><span class="detail-label">Time</span><span class="detail-value">${tm}</span></div>
+    <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value" style="color:#d97706">⏳ PENDING CONFIRMATION</span></div>
+    ${sym?`<div class="detail-row"><span class="detail-label">Symptoms</span><span class="detail-value" style="font-size:.85rem">${sym}</span></div>`:''}`;
+  openModal('confirmationModal');
+  showToast('success','Booked!','We will call to confirm your appointment');
+  ['aptFirstName','aptLastName','aptPhone','aptAge','aptSymptoms'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('aptDoctor').value='';
+  document.getElementById('aptDate').value=new Date().toISOString().split('T')[0];
+  document.getElementById('aptTime').innerHTML='<option value="">-- Select Doctor First --</option>';
+}
+
+function openLB(url){document.getElementById('lightboxImg').src=url;document.getElementById('lightbox').classList.add('active');document.body.style.overflow='hidden';}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('active');document.body.style.overflow='';}
+function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
+function scrollToAppt(){document.getElementById('appointment').scrollIntoView({behavior:'smooth'});}
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('active');}
+function closeMenu(){document.getElementById('navLinks').classList.remove('active');}
+
+function showToast(type,title,msg){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');t.className='toast '+type;
+  const ic=type==='success'?'check-circle':'exclamation-circle';
+  const cl=type==='success'?'#22c55e':'#ef4444';
+  t.innerHTML=`<div style="font-size:1.5rem;color:${cl}"><i class="fas fa-${ic}"></i></div><div><strong style="display:block;margin-bottom:2px">${title}</strong><span style="font-size:.85rem;color:#666">${msg}</span></div>`;
+  c.appendChild(t);setTimeout(()=>t.remove(),4000);
+}
+
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)closeModal(this.id);}));
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this||e.target.tagName==='DIV')closeLightbox();});
+</script>
+</body>
+</html>
